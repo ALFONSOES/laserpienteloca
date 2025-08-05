@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👤 LaserPienteLoca - Profile</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: linear-gradient(135deg, #0f3460, #16537e);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .snake-logo {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #00ccff;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .profile-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #00ccff;
+        }
+        
+        .avatar-fallback {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            color: #000000;
+            font-weight: bold;
+            font-size: 3rem;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #00ccff;
+            opacity: 0.9;
+        }
+        
+        .user-details h2 {
+            color: #00ff88;
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+        }
+        
+        .user-email {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+        
+        .provider-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        .github-badge { background: #333; }
+        .google-badge { background: #db4437; }
+        .microsoft-badge { background: #0078d4; }
+        
+        .stats-card {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-header {
+            font-size: 2rem;
+            color: #ffaa44;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00ff88;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            text-align: center;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+    
+    <div class="container">
+        <div class="header">
+            <div class="snake-logo">👤</div>
+            <h1>Player Profile</h1>
+        </div>
+        
+        <div class="profile-container">
+            {% if user.avatar_url %}
+                <img src="{{ user.avatar_url }}" alt="Avatar" class="avatar">
+            {% else %}
+                <div class="avatar-fallback">{{ user.name[0].upper() }}</div>
+            {% endif %}
+            
+            <div class="user-details">
+                <h2>{{ user.name }}</h2>
+                <p class="user-email">{{ user.email }}</p>
+                <span class="provider-badge {{ user.provider }}-badge">
+                    {{ user.provider | capitalize }} User
+                </span>
+            </div>
+        </div>
+        
+        <div class="stats-card">
+            <div class="stat-header">Game Stats</div>
+            <div class="stat-value">🏆 {{ user.high_score }}</div>
+            <div class="stat-label">High Score</div>
+            <div class="stat-value">🎮 {{ user.games_played }}</div>
+            <div class="stat-label">Games Played</div>
+            <div class="stat-value">⏱️ {{ (user.total_time_played // 60) if user.total_time_played else 0 }} minutes</div>
+            <div class="stat-label">Total Time Played</div>
+        </div>
+    </div>
+</body>
+</html>

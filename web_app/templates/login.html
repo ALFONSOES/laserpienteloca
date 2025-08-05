@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 LaserPienteLoca - Login</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: linear-gradient(135deg, #0f3460, #16537e);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .snake-logo {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+        
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            opacity: 0.8;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+        
+        .oauth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .oauth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .oauth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .github-btn {
+            background: #333;
+            color: white;
+        }
+        
+        .github-btn:hover {
+            background: #555;
+        }
+        
+        .google-btn {
+            background: #db4437;
+            color: white;
+        }
+        
+        .google-btn:hover {
+            background: #c23321;
+        }
+        
+        .microsoft-btn {
+            background: #0078d4;
+            color: white;
+        }
+        
+        .microsoft-btn:hover {
+            background: #106ebe;
+        }
+        
+        .divider {
+            margin: 30px 0;
+            position: relative;
+            text-align: center;
+        }
+        
+        .divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .divider span {
+            background: linear-gradient(135deg, #0f3460, #16537e);
+            padding: 0 20px;
+            opacity: 0.7;
+        }
+        
+        .back-link {
+            margin-top: 20px;
+            display: block;
+            color: #00ccff;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .feature-list {
+            text-align: left;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .feature-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .feature-list li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="snake-logo">🐍</div>
+        <h1>LaserPienteLoca</h1>
+        <p class="subtitle">Terminal Snake Gaming Platform</p>
+        
+        <div class="feature-list">
+            <strong>🎮 What you get:</strong>
+            <ul>
+                <li>🏆 Personal high scores</li>
+                <li>📊 Game statistics</li>
+                <li>🥇 Global leaderboards</li>
+                <li>🎨 Customizable themes</li>
+                <li>💾 Cloud save progress</li>
+            </ul>
+        </div>
+        
+        <div class="oauth-buttons">
+            <a href="{{ url_for('auth', provider='github') }}" class="oauth-btn github-btn">
+                <span>📱</span>
+                Continue with GitHub
+            </a>
+            
+            <a href="{{ url_for('auth', provider='google') }}" class="oauth-btn google-btn">
+                <span>🌐</span>
+                Continue with Google
+            </a>
+            
+            <a href="{{ url_for('auth', provider='microsoft') }}" class="oauth-btn microsoft-btn">
+                <span>💼</span>
+                Continue with Microsoft
+            </a>
+        </div>
+        
+        <div class="divider">
+            <span>Secure OAuth Authentication</span>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="back-link">← Back to Home</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages" style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" style="
+                        background: {% if category == 'error' %}#ff4444{% elif category == 'success' %}#44ff44{% else %}#ffaa44{% endif %};
+                        color: white;
+                        padding: 15px;
+                        border-radius: 5px;
+                        margin-bottom: 10px;
+                        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+                    ">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>
